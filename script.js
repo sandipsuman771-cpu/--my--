@@ -1,4 +1,4 @@
-const PASSWORD = "MAGGI READY❤️";
+const PASSWORD = "MAGGI READY";
 
 const passwordInput = document.getElementById("password");
 const loginSection = document.getElementById("loginSection");
