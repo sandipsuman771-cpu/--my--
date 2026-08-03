@@ -1,50 +1,79 @@
 const PASSWORD = "MAGGI READY";
 
+// Elements
 const passwordInput = document.getElementById("password");
 const loginSection = document.getElementById("loginSection");
 const videoSection = document.getElementById("videoSection");
 const error = document.getElementById("error");
-const video = document.getElementById("videoPlayer");
+const video = document.querySelector("video");
+const toggleButton = document.getElementById("togglePassword");
 
+// Unlock Function
 function unlockVideo() {
-    const enteredPassword = passwordInput.value.trim();
+
+    const enteredPassword = passwordInput.value;
 
     if (enteredPassword === PASSWORD) {
+
         loginSection.style.display = "none";
         videoSection.style.display = "block";
+
         error.textContent = "";
 
-        if (!video.src || !video.src.endsWith("13720.mp4")) {
-            video.src = "13720.mp4";
+        if (video) {
+            video.play().catch(() => {});
         }
 
-        video.muted = false;
-        video.volume = 1;
-        video.load();
-        video.play().catch(() => {});
     } else {
+
         error.textContent = "❌ Wrong Password!";
-        passwordInput.value = "";
         passwordInput.focus();
+
     }
+
 }
 
-passwordInput.addEventListener("keydown", function (e) {
-    if (e.key === "Enter") {
+// Enter Key Support
+passwordInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
         unlockVideo();
     }
+
 });
 
-document.addEventListener("contextmenu", function (e) {
-    e.preventDefault();
-});
+// Show / Hide Password
+if (toggleButton) {
 
-document.addEventListener("keydown", function (e) {
-    if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) ||
-        (e.ctrlKey && e.key.toUpperCase() === "U")
-    ) {
-        e.preventDefault();
-    }
-});
+    toggleButton.addEventListener("click", function() {
+
+        if (passwordInput.type === "password") {
+
+            passwordInput.type = "text";
+            toggleButton.textContent = "Hide Password";
+
+        } else {
+
+            passwordInput.type = "password";
+            toggleButton.textContent = "Show Password";
+
+        }
+
+    });
+
+}
+
+// Allow Right Click
+document.oncontextmenu = function () {
+    return true;
+};
+
+// Copy / Paste / Cut Allowed
+passwordInput.addEventListener("copy", function(){});
+passwordInput.addEventListener("paste", function(){});
+passwordInput.addEventListener("cut", function(){});
+
+// Focus Automatically
+window.onload = function() {
+    passwordInput.focus();
+};
